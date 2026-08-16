@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>جزئیات محصول | همراه استوک</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazir', sans-serif; }
+        body { background-color: #f0f2f5; color: #1c1e21; }
+
+        /* ===== هدر (مشابه صفحه اصلی) ===== */
+        .header { background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%); color: white; padding: 15px 16px 12px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .brand { display: flex; align-items: center; gap: 8px; }
+        .brand i { font-size: 28px; color: #f39c12; }
+        .brand h1 { font-size: 22px; font-weight: 900; }
+        .brand h1 span { color: #f39c12; }
+        .header-contact { display: flex; flex-direction: column; align-items: flex-end; font-size: 12px; line-height: 1.7; }
+        .header-contact a { color: #f1c40f; text-decoration: none; font-weight: bold; direction: ltr; }
+        .header-contact a i { margin-left: 4px; color: white; }
+        .header-bio { background: rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 20px; font-size: 13px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 5px; }
+        .header-bio i { color: #f39c12; }
+        .header-bio .badge-guarantee { background: #e67e22; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; color: #fff; }
+
+        /* ===== دکمه بازگشت ===== */
+        .back-link { display: inline-block; margin: 16px 16px 0; color: #2c3e50; text-decoration: none; font-weight: 500; }
+        .back-link i { margin-left: 8px; }
+
+        /* ===== کانتینر اصلی جزئیات ===== */
+        .detail-container {
+            max-width: 900px;
+            margin: 16px auto;
+            padding: 0 16px 100px;
+        }
+
+        .detail-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            overflow: hidden;
+            padding: 24px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* ===== گالری تصاویر ===== */
+        .detail-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .main-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #eef1f5;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .main-image i {
+            font-size: 80px;
+            color: #b0b8c5;
+            opacity: 0.5;
+        }
+        .thumbnails {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+        .thumbnails img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #eef1f5;
+        }
+        .thumbnails img:hover { border-color: #2c3e50; }
+        .thumbnails img.active { border-color: #f39c12; }
+
+        /* ===== اطلاعات محصول ===== */
+        .detail-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .detail-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1c1e21;
+        }
+        .detail-status {
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            background: #e67e22;
+            color: white;
+            width: fit-content;
+        }
+        .detail-status.new { background: #27ae60; }
+
+        .detail-price {
+            font-size: 28px;
+            font-weight: 900;
+            color: #2c3e50;
+            direction: ltr;
+        }
+        .detail-price small {
+            font-size: 16px;
+            font-weight: normal;
+            color: #65676b;
+        }
+
+        .detail-specs {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin: 8px 0;
+        }
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .spec-row:last-child { border-bottom: none; }
+        .spec-label { color: #65676b; font-weight: 500; }
+        .spec-value { font-weight: 600; color: #1c1e21; }
+
+        .detail-guarantee {
+            background: #fef9e7;
+            color: #b7950b;
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1px solid #f9e79f;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-description {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #2c3e50;
+            white-space: pre-wrap;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: #2c3e50;
+            color: white;
+        }
+        .btn-primary:hover { background: #1a252f; }
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+        .btn-success:hover { background: #1e8449; }
+        .btn-outline {
+            background: transparent;
+            color: #2c3e50;
+            border: 2px solid #2c3e50;
+        }
+        .btn-outline:hover { background: #2c3e50; color: white; }
+
+        .loading-state {
+            text-align: center;
+            padding: 60px 0;
+            color: #8d8d8d;
+        }
+        .loading-state i { font-size: 48px; display: block; margin-bottom: 16px; }
+        .error-state {
+            text-align: center;
+            padding: 60px 0;
+            color: #e74c3c;
+        }
+        .error-state i { font-size: 48px; display: block; margin-bottom: 16px; }
+
+        /* ===== فوتر ===== */
+        .footer { background: white; border-top: 1px solid #e4e6eb; padding: 16px; text-align: center; font-size: 13px; color: #65676b; position: fixed; bottom: 0; left: 0; right: 0; backdrop-filter: blur(10px); background: rgba(255,255,255,0.92); box-shadow: 0 -2px 10px rgba(0,0,0,0.04); }
+        .footer .contact-info { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; font-weight: 500; }
+        .footer .contact-info a { color: #2c3e50; text-decoration: none; direction: ltr; }
+        .footer .contact-info a i { color: #e67e22; margin-left: 5px; }
+        .footer .copy { font-size: 11px; margin-top: 6px; color: #b0b3b8; }
+
+        @media (max-width: 700px) {
+            .detail-grid { grid-template-columns: 1fr; gap: 20px; }
+            .detail-title { font-size: 20px; }
+            .detail-price { font-size: 24px; }
+            .main-image { aspect-ratio: 1 / 1; }
+            .thumbnails img { width: 60px; height: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== هدر ===== -->
+    <header class="header">
+        <div class="header-top">
+            <div class="brand">
+                <i class="fas fa-laptop"></i>
+                <h1>همراه <span>استوک</span></h1>
+            </div>
+            <div class="header-contact">
+                <a href="tel:02188902160"><i class="fas fa-phone-alt"></i> 021-8890 2160</a>
+                <a href="tel:09126312156" style="color:#fff;"><i class="fas fa-mobile-alt"></i> 0912-631-2156</a>
+            </div>
+        </div>
+        <div class="header-bio">
+            <i class="fas fa-store-alt"></i>
+            <span>لپ‌تاپ نو و استوک | قطعات لپ تاپ</span>
+            <span class="badge-guarantee"><i class="fas fa-check-circle"></i> گارانتی و مهلت تست</span>
+            <span style="color:#f1c40f; font-size:11px;">@hamrahstock.co</span>
+        </div>
+    </header>
+
+    <!-- ===== لینک بازگشت ===== -->
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-right"></i> بازگشت به لیست محصولات</a>
+
+    <!-- ===== جزئیات محصول ===== -->
+    <div class="detail-container">
+        <div class="detail-card" id="detailCard">
+            <div class="loading-state" id="loadingState">
+                <i class="fas fa-spinner fa-pulse"></i>
+                در حال بارگذاری اطلاعات محصول...
+            </div>
+            <div id="detailContent" style="display:none;"></div>
+            <div id="errorState" style="display:none;" class="error-state">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>خطا در دریافت اطلاعات محصول</p>
+                <a href="index.html" class="btn btn-outline" style="margin-top:16px;">بازگشت به صفحه اصلی</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== فوتر ===== -->
+    <div class="footer">
+        <div class="contact-info">
+            <span><i class="fas fa-phone"></i> <a href="tel:02188902160">021-8890 2160</a></span>
+            <span><i class="fas fa-mobile-alt"></i> <a href="tel:09126312156">0912-631-2156</a></span>
+            <span><i class="fas fa-instagram"></i> hamrahstock.co</span>
+        </div>
+        <div class="copy">© 2026 همراه استوک - تمامی حقوق محفوظ است</div>
+    </div>
+
+    <script>
+        // ================================================================
+        //  آدرس API (همانند صفحه اصلی)
+        // ================================================================
+        const API_URL = 'https://script.google.com/macros/s/你的部署ID/exec';
+
+        // ================================================================
+        //  توابع کمکی
+        // ================================================================
+        function safeString(value) {
+            return (value !== undefined && value !== null) ? String(value) : '';
+        }
+
+        function isSpecialPrice(value) {
+            if (value === undefined || value === null) return false;
+            return /^9{3,}$/.test(String(value).trim());
+        }
+
+        // ================================================================
+        //  دریافت شناسه محصول از URL
+        // ================================================================
+        function getProductId() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('id');
+        }
+
+        // ================================================================
+        //  بارگذاری و نمایش جزئیات
+        // ================================================================
+        async function loadProductDetail() {
+            const productId = getProductId();
+            if (!productId) {
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('errorState').style.display = 'block';
+                document.getElementById('errorState').querySelector('p').textContent = 'شناسه محصول مشخص نشده است.';
+                return;
+            }
+
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) throw new Error('خطا در دریافت داده');
+                const allProducts = await response.json();
+
+                // پیدا کردن محصول با شناسه (آیدی کالا یا شماره)
+                const product = allProducts.find(p => {
+                    const id = safeString(p['آیدی کالا'] || p['شماره'] || p['id']);
+                    return id === productId;
+                });
+
+                if (!product) {
+                    throw new Error('محصولی با این شناسه یافت نشد.');
+                }
+
+                // نمایش جزئیات
+                renderDetail(product);
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('detailContent').style.display = 'block';
+
+            } catch (error) {
+                console.error(error);
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('errorState').style.display = 'block';
+                document.getElementById('errorState').querySelector('p').textContent = error.message;
+            }
+        }
+
+        // ================================================================
+        //  رندر جزئیات محصول
+        // ================================================================
+        function renderDetail(p) {
+            const container = document.getElementById('detailContent');
+
+            // ---- وضعیت از grade ----
+            const grade = safeString(p['grade'] || p['Grade']).trim();
+            let status = 'استوک', statusClass = '';
+            if (['نو', 'A', 'عالی'].includes(grade)) { status = 'نو'; statusClass = 'new'; }
+            else if (['استوک', 'B', 'خوب'].includes(grade)) { status = 'استوک'; }
+            else if (grade) { status = grade; if (status === 'نو') statusClass = 'new'; }
+
+            // ---- قیمت ----
+            let rawPrice = p['مبلغ(تومان)'] || p['قیمت'];
+            let priceDisplay = 'تماس بگیرید';
+            if (rawPrice !== undefined && rawPrice !== null && rawPrice !== '') {
+                const priceStr = String(rawPrice).trim();
+                if (!isSpecialPrice(priceStr)) {
+                    const num = Number(priceStr);
+                    priceDisplay = (!isNaN(num) && num > 0) ? num.toLocaleString('fa-IR') : priceStr;
+                }
+            }
+
+            // ---- تصاویر ----
+            const mainImg = safeString(p['تصویر بند انگشتی'] || p['تصویرهای گالری فروشگاه از ۱ تا ۳']);
+            // تصاویر گالری (ممکن است چندین لینک در یک سلول باشد)
+            const galleryRaw = safeString(p['تصویرهای گالری فروشگاه از ۱ تا ۳']);
+            let galleryImages = [];
+            if (galleryRaw) {
+                // اگر لینک‌ها با کاما یا خط جدید جدا شده بودند
+                galleryImages = galleryRaw.split(/[,;\n]+/).map(s => s.trim()).filter(s => s.startsWith('http'));
+            }
+            // اگر تصویر اصلی در گالری نبود، اضافه کن
+            if (mainImg && mainImg.startsWith('http') && !galleryImages.includes(mainImg)) {
+                galleryImages.unshift(mainImg);
+            }
+            // اگر هیچ تصویری نبود، از placeholder استفاده کن
+            if (galleryImages.length === 0) galleryImages = [''];
+
+            // ---- عنوان و مشخصات ----
+            const title = safeString(p['نشانه کالا برای تایتل'] || `${p['برند']||''} ${p['مدل']||''}`.trim() || 'لپ‌تاپ');
+            const brand = safeString(p['برند']);
+            const model = safeString(p['مدل']);
+            const cpu = safeString(p['سی پی یو']);
+            const ram = safeString(p['رم']);
+            const storage = safeString(p['هارد']);
+            const gpu = safeString(p['گرافیک']);
+            const battery = safeString(p['سلامت باتری']);
+            const inch = safeString(p['اینچ']);
+            const description = safeString(p['توضیحات']);
+            const guarantee = description.includes('گارانتی') ? '✅ گارانتی دارد' : '🛡️ مهلت تست';
+
+            // ---- ساخت HTML ----
+            let thumbnailsHtml = galleryImages.map((url, index) => {
+                if (!url) return '';
+                return `<img src="${url}" alt="تصویر ${index+1}" onclick="changeMainImage(this)" class="${index === 0 ? 'active' : ''}">`;
+            }).join('');
+
+            let mainImageHtml = `<i class="fas fa-laptop"></i>`;
+            if (galleryImages[0] && galleryImages[0].startsWith('http')) {
+                mainImageHtml = `<img src="${galleryImages[0]}" alt="${title}" id="mainImage">`;
+            }
+
+            container.innerHTML = `
+                <div class="detail-grid">
+                    <!-- ستون تصاویر -->
+                    <div class="detail-gallery">
+                        <div class="main-image" id="mainImageContainer">
+                            ${mainImageHtml}
+                        </div>
+                        <div class="thumbnails">
+                            ${thumbnailsHtml}
+                        </div>
+                    </div>
+
+                    <!-- ستون اطلاعات -->
+                    <div class="detail-info">
+                        <h1 class="detail-title">${title}</h1>
+                        <span class="detail-status ${statusClass}">${status}</span>
+
+                        <div class="detail-price">
+                            ${priceDisplay} ${priceDisplay !== 'تماس بگیرید' ? '<small>تومان</small>' : ''}
+                        </div>
+
+                        <div class="detail-specs">
+                            ${brand ? `<div class="spec-row"><span class="spec-label">برند</span><span class="spec-value">${brand}</span></div>` : ''}
+                            ${model ? `<div class="spec-row"><span class="spec-label">مدل</span><span class="spec-value">${model}</span></div>` : ''}
+                            ${cpu ? `<div class="spec-row"><span class="spec-label">پردازنده</span><span class="spec-value">${cpu}</span></div>` : ''}
+                            ${ram ? `<div class="spec-row"><span class="spec-label">حافظه رم</span><span class="spec-value">${ram}</span></div>` : ''}
+                            ${storage ? `<div class="spec-row"><span class="spec-label">حافظه داخلی</span><span class="spec-value">${storage}</span></div>` : ''}
+                            ${gpu ? `<div class="spec-row"><span class="spec-label">گرافیک</span><span class="spec-value">${gpu}</span></div>` : ''}
+                            ${inch ? `<div class="spec-row"><span class="spec-label">اندازه صفحه</span><span class="spec-value">${inch} اینچ</span></div>` : ''}
+                            ${battery ? `<div class="spec-row"><span class="spec-label">سلامت باتری</span><span class="spec-value">${battery}</span></div>` : ''}
+                        </div>
+
+                        <div class="detail-guarantee">
+                            <i class="fas fa-shield-alt"></i> ${guarantee}
+                        </div>
+
+                        ${description ? `<div class="detail-description">${description}</div>` : ''}
+
+                        <div class="detail-actions">
+                            <a href="tel:02188902160" class="btn btn-success"><i class="fas fa-phone-alt"></i> تماس برای خرید</a>
+                            <a href="https://wa.me/989126312156" target="_blank" class="btn btn-primary"><i class="fab fa-whatsapp"></i> واتساپ</a>
+                            <a href="index.html" class="btn btn-outline"><i class="fas fa-arrow-right"></i> بازگشت</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ================================================================
+        //  تغییر تصویر اصلی با کلیک روی تام‌نیل
+        // ================================================================
+        function changeMainImage(el) {
+            const src = el.getAttribute('src');
+            if (!src) return;
+            const mainImg = document.getElementById('mainImage');
+            if (mainImg) {
+                mainImg.setAttribute('src', src);
+            } else {
+                // اگر تصویر اصلی placeholder بود، جایگزین کن
+                const container = document.getElementById('mainImageContainer');
+                container.innerHTML = `<img src="${src}" alt="تصویر اصلی" id="mainImage">`;
+            }
+            // active کردن تام‌نیل
+            document.querySelectorAll('.thumbnails img').forEach(img => img.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        // ================================================================
+        //  اجرا
+        // ================================================================
+        window.onload = loadProductDetail;
+    </script>
+
+</body>
+</html>

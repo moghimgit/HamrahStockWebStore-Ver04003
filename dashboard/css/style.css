@@ -1,0 +1,433 @@
+        /* ===== استایل‌ها (بدون تغییر) ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazir', sans-serif; }
+        body { background-color: #f0f2f5; padding: 0; margin: 0; color: #1c1e21; }
+        .header { background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%); color: white; padding: 15px 16px 12px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .brand { display: flex; align-items: center; gap: 8px; }
+        .brand i { font-size: 28px; color: #f39c12; }
+        .brand h1 { font-size: 22px; font-weight: 900; }
+        .brand h1 span { color: #f39c12; }
+        .header-contact { display: flex; flex-direction: column; align-items: flex-end; font-size: 12px; line-height: 1.7; }
+        .header-contact a { color: #f1c40f; text-decoration: none; font-weight: bold; direction: ltr; }
+        .header-contact a i { margin-left: 4px; color: white; }
+        .header-bio { background: rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 20px; font-size: 13px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 5px; }
+        .header-bio i { color: #f39c12; }
+        .header-bio .badge-guarantee { background: #e67e22; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; color: #fff; }
+        .search-bar { padding: 16px 16px 8px; background: #f0f2f5; position: sticky; top: 85px; z-index: 99; }
+        .search-box { background: white; border-radius: 30px; padding: 8px 18px; display: flex; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e4e6eb; }
+        .search-box i { color: #8d8d8d; font-size: 18px; margin-left: 10px; }
+        .search-box input { border: none; outline: none; width: 100%; font-size: 15px; background: transparent; padding: 8px 0; }
+        .search-box input::placeholder { color: #b0b3b8; }
+        .filter-tabs { display: flex; gap: 10px; padding: 12px 16px 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+        .filter-tabs::-webkit-scrollbar { display: none; }
+        .filter-tab { background: white; padding: 6px 18px; border-radius: 30px; font-size: 13px; font-weight: 500; color: #4a4a4a; border: 1px solid #e4e6eb; cursor: pointer; transition: all 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+        .filter-tab.active { background: #2c3e50; color: white; border-color: #2c3e50; }
+        .filter-tab i { margin-left: 6px; font-size: 13px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 8px 12px 80px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-top: 14px; }
+        .product-card { background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: all 0.2s ease; border: 1px solid #f0f0f0; position: relative; cursor: pointer; }
+        .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+        .product-image { width: 100%; height: 150px; background: #eef1f5; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #b0b8c5; position: relative; background-size: cover; background-position: center; }
+        .product-image i { opacity: 0.4; }
+        .product-status { position: absolute; top: 8px; right: 8px; background: #e67e22; color: white; padding: 2px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+        .product-status.new { background: #27ae60; }
+        .product-details { padding: 12px 12px 14px; }
+        .product-title { font-size: 14px; font-weight: 700; color: #1c1e21; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .product-spec { font-size: 12px; color: #65676b; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+        .product-spec i { font-size: 11px; color: #8d8d8d; }
+        .product-price { font-size: 17px; font-weight: 900; color: #2c3e50; direction: ltr; display: flex; align-items: center; gap: 4px; }
+        .product-price small { font-size: 12px; font-weight: normal; color: #65676b; }
+        .product-guarantee { font-size: 11px; background: #fef9e7; color: #b7950b; padding: 2px 10px; border-radius: 12px; display: inline-block; margin-top: 6px; border: 1px solid #f9e79f; }
+        .footer { background: white; border-top: 1px solid #e4e6eb; padding: 16px; text-align: center; font-size: 13px; color: #65676b; position: fixed; bottom: 0; left: 0; right: 0; backdrop-filter: blur(10px); background: rgba(255,255,255,0.92); box-shadow: 0 -2px 10px rgba(0,0,0,0.04); }
+        .footer .contact-info { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; font-weight: 500; }
+        .footer .contact-info a { color: #2c3e50; text-decoration: none; direction: ltr; }
+        .footer .contact-info a i { color: #e67e22; margin-left: 5px; }
+        .footer .copy { font-size: 11px; margin-top: 6px; color: #b0b3b8; }
+        .loading { text-align: center; padding: 50px 0; color: #8d8d8d; grid-column: 1 / -1; }
+        .loading i { font-size: 40px; display: block; margin-bottom: 15px; }
+        .no-result { text-align: center; padding: 40px 0; color: #8d8d8d; grid-column: 1 / -1; }
+        @media (max-width: 500px) { .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .brand h1 { font-size: 18px; } .header-contact { font-size: 10px; } .header-bio { font-size: 11px; padding: 4px 10px; } .product-image { height: 120px; } }
+        @media (min-width: 700px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazir', sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            padding: 0;
+            margin: 0;
+            color: #1c1e21;
+        }
+
+        /* ---------- هدر (سربرگ) شبیه اینستاگرام/دیوار ---------- */
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            padding: 15px 16px 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand i {
+            font-size: 28px;
+            color: #f39c12;
+        }
+
+        .brand h1 {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 0px;
+        }
+
+        .brand h1 span {
+            color: #f39c12;
+        }
+
+        .header-contact {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .header-contact a {
+            color: #f1c40f;
+            text-decoration: none;
+            font-weight: bold;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+
+        .header-contact a i {
+            margin-left: 4px;
+            color: white;
+        }
+
+        .header-bio {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+            backdrop-filter: blur(2px);
+        }
+
+        .header-bio i {
+            color: #f39c12;
+            font-size: 14px;
+        }
+
+        .header-bio .badge-guarantee {
+            background: #e67e22;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* ---------- نوار جستجو (مشابه دیوار) ---------- */
+        .search-bar {
+            padding: 16px 16px 8px;
+            background: #f0f2f5;
+            position: sticky;
+            top: 85px;
+            z-index: 99;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 30px;
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e4e6eb;
+        }
+
+        .search-box i {
+            color: #8d8d8d;
+            font-size: 18px;
+            margin-left: 10px;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 15px;
+            background: transparent;
+            padding: 8px 0;
+        }
+
+        .search-box input::placeholder {
+            color: #b0b3b8;
+        }
+
+        /* ---------- فیلترهای سریع (دسته‌بندی) ---------- */
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            padding: 12px 16px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        .filter-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-tab {
+            background: white;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #4a4a4a;
+            border: 1px solid #e4e6eb;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        .filter-tab.active {
+            background: #2c3e50;
+            color: white;
+            border-color: #2c3e50;
+        }
+
+        .filter-tab i {
+            margin-left: 6px;
+            font-size: 13px;
+        }
+
+        /* ---------- شبکه محصولات (مشابه اینستاگرام/دیوار) ---------- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 8px 12px 80px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        /* کارت محصول */
+        .product-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.2s ease;
+            border: 1px solid #f0f0f0;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 150px;
+            background: #eef1f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #b0b8c5;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-image i {
+            opacity: 0.4;
+        }
+
+        .product-status {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #e67e22;
+            color: white;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-status.new {
+            background: #27ae60;
+        }
+
+        .product-details {
+            padding: 12px 12px 14px;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1c1e21;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-spec {
+            font-size: 12px;
+            color: #65676b;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .product-spec i {
+            font-size: 11px;
+            color: #8d8d8d;
+        }
+
+        .product-price {
+            font-size: 17px;
+            font-weight: 900;
+            color: #2c3e50;
+            direction: ltr;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .product-price small {
+            font-size: 12px;
+            font-weight: normal;
+            color: #65676b;
+        }
+
+        .product-guarantee {
+            font-size: 11px;
+            background: #fef9e7;
+            color: #b7950b;
+            padding: 2px 10px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 6px;
+            border: 1px solid #f9e79f;
+        }
+
+        /* ---------- فوتر (پاورقی) ---------- */
+        .footer {
+            background: white;
+            border-top: 1px solid #e4e6eb;
+            padding: 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #65676b;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .footer .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-weight: 500;
+        }
+
+        .footer .contact-info a {
+            color: #2c3e50;
+            text-decoration: none;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+
+        .footer .contact-info a i {
+            color: #e67e22;
+            margin-left: 5px;
+        }
+
+        .footer .copy {
+            font-size: 11px;
+            margin-top: 6px;
+            color: #b0b3b8;
+        }
+
+        /* ---------- واکنش‌گرایی (موبایل) ---------- */
+        @media (max-width: 500px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .brand h1 {
+                font-size: 18px;
+            }
+
+            .header-contact {
+                font-size: 10px;
+            }
+
+            .header-bio {
+                font-size: 11px;
+                padding: 4px 10px;
+            }
+
+            .product-image {
+                height: 120px;
+            }
+        }
+
+        @media (min-width: 700px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* پیام عدم وجود محصول */
+        .no-result {
+            text-align: center;
+            padding: 40px 0;
+            color: #8d8d8d;
+            grid-column: 1 / -1;
+        }
+
+
+        
