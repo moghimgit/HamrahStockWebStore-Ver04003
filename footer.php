@@ -1,4 +1,4 @@
-</main>
+    </main>
 </div>
 
 <footer class="main-footer">
@@ -16,13 +16,13 @@
             <div class="footer-col">
                 <h4>دسترسی سریع</h4>
                 <ul>
-                    <li><a href="https://hamrahstock.com/index.php">صفحه اصلی</a></li>
-                    <li><a href="https://hamrahstock.com/index.php?page=shop">همه محصولات</a></li>
+                    <li><a href="index.php">صفحه اصلی</a></li>
+                    <li><a href="index.php?page=shop">همه محصولات</a></li>
                     <li><a href="magazine.php">مجله استوک</a></li>
                     <li><a href="contact.php">تماس با ما</a></li>
-                    <li><a href="request.php"><i class="fas fa-paper-plane" style="color:#a1002c;"></i> ثبت درخواست</a></li>
-                    <?php if (isset($_SESSION['user_id'])): ?>
-                        <li><a href="dashboard/index.php"><i class="fas fa-user"></i> پنل کاربری</a></li>
+                    <li><a href="request.php">ثبت درخواست</a></li>
+                    <?php if (isset($_SESSION['user_id']) && isset($_SESSION['is_logged_in'])): ?>
+                        <li><a href="dashboard/index.php">پنل کاربری</a></li>
                     <?php endif; ?>
                 </ul>
             </div>
@@ -44,24 +44,16 @@
                     <a href="https://torob.com" target="_blank">
                         <img src="img/torob-logo.png" alt="ترب" style="height:45px;">
                     </a>
-					<a href='https://emalls.ir/Shop/62926/' target='_blank'><img width='75' height='112' style='margin:3px;' alt='نشان اعتباری ایمالز' referrerpolicy='origin' 							src='https://service.emalls.ir/neshan?id=62926' />
-					</a>
                 </div>
             </div>
         </div>
         <div class="footer-bottom">
-            © 2026 همراه استوک - تمامی حقوق محفوظ است
+           Design by <a href="https://netcando.ir" rel="noopener noreferrer" target="_blank">Netcando</a> - © 2026 همراه استوک - تمامی حقوق محفوظ است
         </div>
     </div>
 </footer>
 
 <script src="js/scripts.js"></script>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    fetchProducts();
-});
-</script>
 
 </body>
 </html>

@@ -1,38 +1,40 @@
 <?php
-session_start();
+// HamrahAuth/google-login.php
+// ============================================================
+//  این فایل کاربر را به گوگل هدایت می‌کند تا مجوز بدهد
+// ============================================================
+
+// شروع بافر برای جلوگیری از خطای headers
+ob_start();
+
+// شروع سشن
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// اگر کاربر قبلاً لاگین کرده، به صفحه اصلی برود
+if (isset($_SESSION['user_id']) && isset($_SESSION['is_logged_in'])) {
+    header('Location: /index.php');
+    exit;
+}
 
 // ===== تنظیمات گوگل =====
 $clientId = '793405382802-amdfvn84sbjc4rjm1s4o85i9290j6ltr.apps.googleusercontent.com';
-$clientSecret = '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';
 $redirectUri = 'https://hamrahstock.com/HamrahAuth/google-callback.php';
 
-// ===== اگر کاربر لاگین است =====
-if (isset($_SESSION['google_logged_in']) && $_SESSION['google_logged_in'] === true) {
-    header('Location: /index.php');
-    exit;
-}
+// ===== ساخت لینک مجوز گوگل =====
+$authUrl = 'https://accounts.google.com/o/oauth2/auth?' . http_build_query([
+    'client_id'     => $clientId,
+    'redirect_uri'  => $redirectUri,
+    'response_type' => 'code',
+    'scope'         => 'email profile',
+    'access_type'   => 'offline'
+]);
 
-// ===== درخواست لاگین =====
-if (isset($_GET['login'])) {
-    $authUrl = 'https://accounts.google.com/o/oauth2/auth?' . http_build_query([
-        'client_id' => $clientId,
-        'redirect_uri' => $redirectUri,
-        'response_type' => 'code',
-        'scope' => 'email profile',
-        'access_type' => 'offline'
-    ]);
-    header('Location: ' . $authUrl);
-    exit;
-}
-
-// ===== خروج =====
-if (isset($_GET['logout'])) {
-    session_destroy();
-    header('Location: /index.php');
-    exit;
-}
-
-// ===== نمایش صفحه ورود =====
+// پاک کردن بافر و هدایت به گوگل
+ob_end_clean();
+header('Location: ' . $authUrl);
+exit;
 ?>
 <!DOCTYPE html>
 <html dir="rtl" lang="fa">

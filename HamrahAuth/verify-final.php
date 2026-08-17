@@ -1,9 +1,5 @@
 <?php
 // HamrahAuth/verify-final.php
-
-// ============================================================
-//  اتصال به دیتابیس از کانفیگ مرکزی
-// ============================================================
 require_once __DIR__ . '/../config/database.php';
 
 $phone = $_COOKIE['temp_phone'] ?? '';
@@ -19,19 +15,17 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['code'])) {
     $code = trim($_POST['code']);
     if ($code == $expectedCode) {
-        // ===== پیدا کردن کاربر در دیتابیس با شماره موبایل =====
         $stmt = $pdo->prepare("SELECT * FROM users WHERE mobile = ?");
         $stmt->execute([$phone]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($user) {
-            // ===== ساخت نام کامل از firstname و lastname =====
+            // ساخت نام کامل
             $fullName = trim(($user['firstname'] ?? '') . ' ' . ($user['lastname'] ?? ''));
             if (empty($fullName)) {
-                $fullName = 'کاربر';
+                $fullName = $user['mobile'] ?? 'کاربر';
             }
 
-            // ===== ذخیره در سشن =====
             session_start();
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['user_mobile'] = $user['mobile'];
@@ -41,11 +35,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['code'])) {
             $_SESSION['user_email'] = $user['email'] ?? '';
             $_SESSION['is_logged_in'] = true;
 
-            // ===== حذف کوکی =====
             setcookie('temp_phone', '', time() - 3600, '/');
             setcookie('temp_code', '', time() - 3600, '/');
 
-            // ===== هدایت به پنل کاربری =====
             header('Location: /dashboard/index.php');
             exit;
         } else {
